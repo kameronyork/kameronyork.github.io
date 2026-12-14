@@ -57,13 +57,16 @@ MONTH_LOOKUP = {month: index for index, month in enumerate(calendar.month_abbr) 
 INVALID_IMDB_IDS = {"not created", "n/a", "na", "none", "null", "tbd", "unknown"}
 
 
-def parse_date(value: object) -> Optional[datetime.date]:
+def parse_date(value: object, *, allow_slash: bool = False) -> Optional[datetime.date]:
     if not value or not isinstance(value, str):
         return None
-    try:
-        return datetime.strptime(value.strip(), "%Y-%m-%d").date()
-    except ValueError:
-        return None
+    formats = ("%Y-%m-%d", "%m/%d/%Y") if allow_slash else ("%Y-%m-%d",)
+    for date_format in formats:
+        try:
+            return datetime.strptime(value.strip(), date_format).date()
+        except ValueError:
+            continue
+    return None
 
 
 def get_today() -> datetime.date:
@@ -98,7 +101,7 @@ def load_movie_release_dates(details_file: str) -> Dict[str, datetime.date]:
             if not isinstance(movie, dict):
                 continue
             imdb_id = movie.get("id")
-            release_date = parse_date(movie.get("release_date"))
+            release_date = parse_date(movie.get("release_date"), allow_slash=True)
             if is_valid_imdb_id(imdb_id) and release_date:
                 release_dates[str(imdb_id).strip()] = release_date
 
