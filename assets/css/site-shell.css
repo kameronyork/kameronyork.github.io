@@ -1,0 +1,24 @@
+/* Same original Bootstrap navbar, with an HTML fallback before JS loads. */
+.site-mobile-home { display: none; }
+@media (max-width: 767.98px) {
+  /* Keep the icon centered in both the collapsed and expanded menu. */
+  [data-site-header] .navbar-toggler { margin-inline: auto; }
+  [data-site-header] .site-mobile-home {
+    position: absolute;
+    inset-inline-start: 1rem;
+  }
+  [data-site-header]:not(.site-nav-ready) .site-mobile-home { display: inline-block; }
+  [data-site-header]:not(.site-nav-ready) .navbar-toggler { visibility: hidden; }
+}
+
+
+/* Long tables and fixed-size plot widgets scroll in place on small screens. */
+@media (max-width: 767.98px) {
+  .site-scrollbox,
+  #scripture-table-container {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+}
+
+.random-string-result { overflow-wrap: anywhere; }

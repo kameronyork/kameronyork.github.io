@@ -1,0 +1,16 @@
+
+.project-link {
+text-decoration: none;
+color: black;
+display: block;
+padding: 10px;
+border-radius: 5px;
+}
+.project-link:hover {
+background-color: rgba(255, 215, 0, 0.3); 
+color: black;
+}
+#searchBar {
+border: 1px solid #ccc;
+border-radius: 5px;
+}

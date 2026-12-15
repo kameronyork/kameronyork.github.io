@@ -1,0 +1,67 @@
+
+.download-button {
+display: inline-block; 
+width: 180px; 
+height: 50px;
+margin-right: 10px;
+background-color: #F3CE42; 
+color: #ffffff; 
+padding: 10px 10px; 
+border-radius: 5px; 
+text-decoration: none; 
+font-weight: bold;
+text-align: center; 
+line-height: 30px; 
+}
+.download-button:hover {
+background-color: #D69610; 
+color: #ffffff; 
+}
+.download-button img {
+width: 20px; 
+margin-right: 10px; 
+}
+
+.large-image {
+width: 75%; 
+display: block; 
+margin: 0 auto; 
+border: 2px solid #f0f0f0;
+}
+
+.download-button img {
+width: 20px; 
+margin-right: 10px; 
+}
+
+.large-image {
+width: 75%; 
+display: block; 
+margin: 0 auto; 
+border: 2px solid #f0f0f0;
+}
+@media (max-width: 600px) {
+.download-button {
+display: block; 
+margin: 0 auto; 
+width: 180px; 
+height: 50px;
+margin-bottom: 10px; 
+background-color: #F3CE42; 
+color: #ffffff; 
+padding: 10px 10px; 
+border-radius: 5px; 
+text-decoration: none; 
+font-weight: bold;
+text-align: center; 
+line-height: 30px; 
+}
+.download-button:hover {
+background-color: #D69610; 
+color: #ffffff; 
+}
+}
+.indented {
+padding-left: 15pt;
+padding-right: 15pt;
+}

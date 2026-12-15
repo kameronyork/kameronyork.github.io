@@ -1,0 +1,48 @@
+
+.download-button {
+display: inline-block; 
+width: 180px; 
+height: 50px;
+margin-right: 10px;
+background-color: #0073e6; 
+color: #ffffff; 
+padding: 10px 10px; 
+border-radius: 5px; 
+text-decoration: none; 
+font-weight: bold;
+text-align: center; 
+line-height: 30px; 
+}
+.download-button img {
+width: 20px; 
+margin-right: 10px; 
+}
+
+.large-image {
+width: 75%; 
+display: block; 
+margin: 0 auto; 
+border: 2px solid #f0f0f0;
+}
+
+.download-button img {
+width: 20px; 
+margin-right: 10px; 
+}
+@media (max-width: 600px) {
+.download-button {
+display: block; 
+margin: 0 auto; 
+width: 180px; 
+height: 50px;
+margin-bottom: 10px; 
+background-color: #0073e6; 
+color: #ffffff; 
+padding: 10px 10px; 
+border-radius: 5px; 
+text-decoration: none; 
+font-weight: bold;
+text-align: center; 
+line-height: 30px; 
+}
+}

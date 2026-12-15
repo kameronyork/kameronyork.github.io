@@ -1,0 +1,77 @@
+
+:root {
+--primary-color: #02007e;
+--body-color: #f9f9f9;
+--text-color: #636363;
+--text-color-dark: #242738;
+--white-color: #ffffff;
+--light-color: #f8f9fa;
+--font-family: Roboto;
+--backbar-bg: #f1f1f4;
+--backbar-border: #e0e0e6;
+}
+body {
+margin: 0;
+padding: 0;
+
+overflow-x: hidden;
+}
+
+.shadow-bottom,
+.navbar,
+.container {
+margin-bottom: 0;
+}
+
+.gb-fullbleed {
+width: 100vw;
+margin-left: calc(50% - 50vw);
+margin-right: calc(50% - 50vw);
+}
+
+.gb-backbar {
+background-color: var(--backbar-bg);
+border-bottom: 1px solid var(--backbar-border);
+padding: 0.5rem 0;
+font-family: var(--font-family), sans-serif;
+font-size: 0.9rem;
+
+margin-bottom: 2.5rem;
+}
+
+.gb-backbar + div > h1.title,
+.gb-backbar + h1.title,
+.gb-backbar + div#header {
+margin-top: 0.5rem;
+}
+.gb-backbar__link {
+display: inline-flex;
+align-items: center;
+gap: 0.45rem;
+color: var(--text-color-dark);
+text-decoration: none;
+font-weight: 500;
+padding: 0.15rem 0.35rem;
+border-radius: 4px;
+transition: background-color 0.15s ease, color 0.15s ease;
+}
+.gb-backbar__link:hover,
+.gb-backbar__link:focus {
+color: var(--primary-color);
+background-color: rgba(255, 215, 0, 0.3); 
+text-decoration: none;
+}
+.gb-backbar__arrow {
+font-size: 1.05rem;
+line-height: 1;
+transition: transform 0.15s ease;
+}
+.gb-backbar__link:hover .gb-backbar__arrow {
+transform: translateX(-2px);
+}
+@media (max-width: 575px) {
+.gb-backbar {
+font-size: 0.85rem;
+margin-bottom: 1.75rem;
+}
+}

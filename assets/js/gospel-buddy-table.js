@@ -1,22 +1,29 @@
+const gospelBuddySiteRoot = new URL('../../', document.currentScript.src);
+
 document.addEventListener("DOMContentLoaded", function() {
     const MIN_QUOTE_PERCENTAGE = 20; // Minimum percentage for a verse to be counted
 
     async function fetchJSON() {
-        const currentDate = new Date();
-        const currentMonth = currentDate.getMonth(); // Note: getMonth() returns month from 0 (January) to 11 (December)
-        const currentYear = currentDate.getFullYear();
+        const now = new Date();
+        const month = now.getMonth();
+        let year = now.getFullYear() - (month < 3 ? 1 : 0);
+        let season = month >= 3 && month < 9 ? 'apr' : 'oct';
 
-        let url;
-        if (currentMonth >= 9 && currentMonth <= 11) { // October to December
-            url = `https://kameronyork.com/datasets/all-footnotes-oct-${currentYear}.json`;
-        } else if (currentMonth >= 3 && currentMonth <= 8) { // April to September
-            url = `https://kameronyork.com/datasets/all-footnotes-apr-${currentYear}.json`;
-        } else { // January to March
-            url = `https://kameronyork.com/datasets/all-footnotes-oct-${currentYear - 1}.json`;
+        // A preview is a fixed snapshot; a new conference dataset may not
+        // exist yet, so use the most recent available snapshot in that case.
+        for (let attempt = 0; attempt < 6; attempt++) {
+            const url = new URL(`datasets/all-footnotes-${season}-${year}.json`, gospelBuddySiteRoot);
+            const response = await fetch(url);
+            if (response.ok) return response.json();
+            if (response.status !== 404) throw new Error(`Scripture dataset: HTTP ${response.status}`);
+            if (season === 'oct') {
+                season = 'apr';
+            } else {
+                season = 'oct';
+                year--;
+            }
         }
-
-        const response = await fetch(url);
-        return response.json();
+        throw new Error('No recent scripture dataset is available.');
     }
 
     function createTableView(entries, matthewVerses, markVerses, lukeVerses, johnVerses) {
@@ -59,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         let tableHTML = `<br><br><div style="max-width: 100%; margin: auto; text-align: left;">
             <a href="https://www.mygospelbuddy.com/" style="font-size: 10pt; display: flex; align-items: center; gap: 5px; text-decoration: none; color: grey;">
-                <img src="https://kameronyork.com/assets/img/gospel-buddy-icon-nobg.png" alt="Gospel Buddy Logo" style="height: 1.8em;">
+                <img src="${new URL('assets/img/gospel-buddy-icon-nobg.png', gospelBuddySiteRoot).href}" alt="Gospel Buddy Logo" style="height: 1.8em;">
                 Powered by the Gospel Buddy
             </a>
         </div>
@@ -113,5 +120,9 @@ document.addEventListener("DOMContentLoaded", function() {
     const markVerses = window.markVerses || [];
     const lukeVerses = window.lukeVerses || [];
     const johnVerses = window.johnVerses || [];
-    displayTableForScripture(matthewVerses, markVerses, lukeVerses, johnVerses);
+    const container = document.getElementById('scripture-table-container');
+    if (!container) return;
+    displayTableForScripture(matthewVerses, markVerses, lukeVerses, johnVerses).catch(() => {
+        container.textContent = 'The scripture references could not load. Please try refreshing.';
+    });
 });

@@ -1,0 +1,38 @@
+
+      :root {
+        --primary-color: #02007e;
+        --body-color: #f9f9f9;
+        --text-color: #636363;
+        --text-color-dark: #242738;
+        --white-color: #ffffff;
+        --light-color: #f8f9fa;
+        --font-family: Roboto
+      }
+
+      .image-container {
+          width: 100%; /* Adjust width as needed */
+          overflow: hidden;
+          position: relative; /* Needed for absolute positioning of the image */
+      }
+
+      .image-container img {
+          width: 100%;
+          height: auto;
+          display: block; /* Removes bottom space under the image */
+      }
+
+      /* Mobile-specific styles */
+      @media (max-width: 767px) {
+          .image-container {
+              height: 0;
+              padding-top: 40%; /* This sets the height to 40% of the image's width */
+          }
+
+          .image-container img {
+              position: absolute;
+              top: 0;
+              left: 0;
+          }
+      }
+
+    
