@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.kameronyork.com/sitemap.xml
+Sitemap: https://kameronyork.com/sitemap.xml
