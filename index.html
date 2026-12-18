@@ -35,19 +35,28 @@
     <script src="assets/vendor/match-height/jquery.matchHeight-min.js"></script>
     <script src="assets/vendor/highlight/highlight.pack.js"></script>
     <script src="assets/static/7f9a2d4c01e79920.js"></script>
-  <link rel="stylesheet" href="assets/css/site-shell.css"><script src="assets/js/site-shell.js" defer></script></head>
+  <link rel="stylesheet" href="assets/css/site-shell.css?v=82aa0042">
+    <style>
+      /* Keep the hero navigation readable even with an older cached stylesheet. */
+      .site-home-hero > nav.navbar[data-site-header] .navbar-nav > .nav-item > .nav-link,
+      .site-home-hero > nav.navbar[data-site-header] .site-mobile-home {
+        color: #fff !important;
+      }
+    </style>
+    <script src="assets/js/site-shell.js" defer></script>
+  </head>
   <body>
     
     <h1 class="site-page-heading">Kameron York</h1>
     <header class="banner overlay bg-cover site-home-hero" data-background="assets/img/header-image.png">
       <nav class="navbar navbar-expand-md navbar-dark" data-site-header="">
         <div class="container">
-          <a href="./" class="site-mobile-home text-dark">Home</a><button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+          <a href="./" class="site-mobile-home text-white">Home</a><button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse text-center" id="navigation">
             <ul class="navbar-nav ml-auto" data-site-nav="">
-              <li class="nav-item"><a class="nav-link text-dark" href="./" aria-current="page">Home</a></li></ul>
+              <li class="nav-item"><a class="nav-link text-white" href="./" aria-current="page">Home</a></li></ul>
           </div>
         </div>
       </nav>
