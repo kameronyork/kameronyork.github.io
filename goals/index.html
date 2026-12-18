@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Goals | Kameron York</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&amp;display=swap">
+<link rel="stylesheet" href="https://kameronyork.com/assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="https://kameronyork.com/assets/vendor/themify-icons/themify-icons.css">
+<link rel="stylesheet" href="https://kameronyork.com/assets/css/style.min.css">
+<link rel="stylesheet" href="https://kameronyork.com/assets/css/site-shell.css">
+<script defer src="https://kameronyork.com/assets/vendor/jquery/jquery-1.12.4.js"></script>
+<script defer src="https://kameronyork.com/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script defer src="https://kameronyork.com/assets/js/site-shell.js"></script>
+<style>
+:root{color:#242738;background:#f9f9f9;font:16px/1.5 Roboto,Arial,sans-serif;--brand:#02007e;--quiet:#636363;--border:#dedee8;--future:#eeeeF2}
+*{box-sizing:border-box}body{margin:0}a{color:var(--brand)}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #955300;outline-offset:2px}main{max-width:1040px;margin:auto;padding:2.5rem 1rem}h1{font-size:2.1rem;margin:0 0 .25rem}h2{margin:0;font-size:1.25rem}.muted{color:var(--quiet)}.toolbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin:2rem 0 .5rem}.toolbar button,.close{border:1px solid var(--border);border-radius:.35rem;background:white;color:var(--brand);min-height:44px;cursor:pointer}.days,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}.days{margin-bottom:.25rem;text-align:center;font-size:.8rem;color:#4e5065}.day{min-width:0;min-height:106px;border:1px solid var(--border);border-radius:.25rem;background:#fafafd;text-align:left;padding:.35rem;display:flex;flex-direction:column;gap:.1rem;color:#242738}.day.reported{background:white;border-color:#bab9d7;cursor:pointer}.day.future{background:var(--future);color:#595c70}.day .stars{color:#8e5700;font-size:1rem;line-height:1.2;white-space:nowrap;letter-spacing:-.03em}.labels{display:grid;min-width:0;font-size:.7rem}.labels span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend{font-size:.85rem;color:#4e5065}dialog{border:1px solid var(--border);border-radius:.6rem;color:#242738;width:min(460px,calc(100% - 2rem));padding:1.5rem}dialog::backdrop{background:#24273880}.details-head{display:flex;justify-content:space-between;align-items:start;gap:1rem}.close{padding:.3rem .65rem}.goals-list{padding:0;list-style:none}.goals-list li{padding:.42rem 0;display:flex;align-items:center;gap:.55rem}.mark{display:inline-grid;place-items:center;flex:0 0 1.2rem;width:1.2rem;height:1.2rem;border:1px solid var(--brand);border-radius:50%;color:white}.done{background:var(--brand)}
+@media(max-width:640px){main{padding:1.4rem .55rem}.day{min-height:46px;padding:.2rem;text-align:center;align-items:center}.labels{display:none}.day .stars{font-size:.85rem}.days,.calendar{gap:.18rem}}
+</style>
+</head>
+<body>
+<header class="shadow-bottom sticky-top bg-white">
+      <nav class="navbar navbar-expand-md navbar-light" data-site-header="" aria-label="Main navigation">
+        <div class="container">
+          <a href="https://kameronyork.com/" class="site-mobile-home text-dark">Home</a><button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse text-center" id="navigation">
+            <ul class="navbar-nav ml-auto" data-site-nav="goals">
+              <li class="nav-item"><a class="nav-link text-dark" href="https://kameronyork.com/">Home</a></li></ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+<main><h1>Goals</h1><p class="muted">Daily progress at a glance. </p>
+<div class="toolbar"><button aria-label="Previous month" id="prev" type="button">‹</button><h2 id="month" aria-live="polite"></h2><button aria-label="Next month" id="next" type="button">›</button></div>
+<div class="days" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<p id="feed-status" role="status" hidden></p>
+<div class="calendar" id="calendar" aria-label="Goals calendar"></div>
+<p class="legend">White dates are reported, including 0★ days. Gray dates are in the future.</p>
+<noscript>This calendar needs JavaScript to display.</noscript>
+</main>
+<footer class="section pb-4">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-8 text-md-left text-center">
+            <p class="mb-md-0 mb-4">Site Created by Kameron York</p>
+          </div>
+          <div class="col-md-4 text-md-right text-center">
+            <ul class="list-inline">
+              <li class="list-inline-item">
+                <a class="text-color d-inline-block p-2" href="https://github.com/kameronyork" aria-label="GitHub">
+                  <i class="ti-github"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a class="text-color d-inline-block p-2" href="https://www.linkedin.com/in/kameronyork" aria-label="LinkedIn">
+                <i class="ti-linkedin"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+<dialog id="details" aria-labelledby="detail-title"><div class="details-head"><h2 id="detail-title"></h2><form method="dialog"><button class="close">Close</button></form></div><p id="rating"></p><ul class="goals-list" id="checklist"></ul></dialog>
+<script>
+const shortDate = new Intl.DateTimeFormat(undefined,{dateStyle:'full'});
+const monthLabel = new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'});
+const key = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today = new Date();
+const todayKey = key(today);
+let months = new Date(today.getFullYear(),today.getMonth(),1);
+// Edit these minimum completion percentages to change the star scale.
+const STAR_THRESHOLDS = Object.freeze([
+  {minimum:100, stars:3},
+  {minimum:75, stars:2},
+  {minimum:50, stars:1},
+  {minimum:0, stars:0}
+]);
+const starsFor = percent => STAR_THRESHOLDS.find(t => percent >= t.minimum).stars;
+// Fixed public feed; this page never reads from private sources.
+const PUBLIC_FEED = 'https://raw.githubusercontent.com/kameronyork/goals-public-feed/main/reported-goals.json';
+const ALLOWED_PUBLIC_FEEDS = Object.freeze([
+  'https://raw.githubusercontent.com/kameronyork/goals-public-feed/main/reported-goals.json'
+]);
+const entries = new Map();
+function acceptReports(reports) {
+  const isSummary=reports?.detail==='summary';
+  const rows=Array.isArray(reports)?reports:reports?.reports;
+  if(!Array.isArray(rows) || (!Array.isArray(reports) && !['full','summary'].includes(reports.detail))) throw new Error('Expected a list of reports');
+  const incoming=new Map();
+  for(const row of rows) {
+    if(!row || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+       !Number.isFinite(row.percent_completed) || row.percent_completed<0 || row.percent_completed>100 ||
+       (!isSummary && (!Array.isArray(row.goals) || row.goals.some(g=>!g || typeof g.title!=='string' || typeof g.completed!=='boolean'))) ||
+       incoming.has(row.date)) throw new Error('Invalid report');
+    const [y,m,d]=row.date.split('-').map(Number);
+    if(key(new Date(y,m-1,d))!==row.date) throw new Error('Invalid date');
+    incoming.set(row.date,{...row,goals:isSummary?[]:row.goals,summary:isSummary});
+  }
+  entries.clear(); for(const [date,row] of incoming) entries.set(date,row);
+}
+const byId = id => document.getElementById(id);
+const calendar = byId('calendar'), dialog = byId('details');
+let previousFocus;
+function el(tag, cls, value) {
+  const e=document.createElement(tag); if(cls)e.className=cls; if(value!==undefined)e.textContent=value; return e;
+}
+function openDetails(date,item,trigger) {
+  previousFocus=trigger;
+  byId('detail-title').textContent=shortDate.format(date);
+  const stars=starsFor(item.percent_completed);
+  byId('rating').textContent=(stars?'★'.repeat(stars):'0★')+' · '+stars+' of 3 stars · '+item.percent_completed+'% completed';
+  const rows=item.goals.map(goal=>{
+    const row=el('li');
+    const icon=el('span','mark'+(goal.completed?' done':''),goal.completed?'✓':'');
+    icon.setAttribute('role','img');
+    icon.setAttribute('aria-label',goal.completed?'Completed':'Not completed');
+    row.append(icon,el('span','',goal.title)); return row;
+  });
+  if(item.summary) rows.push(el('li','muted','Individual goal details are not published.'));
+  byId('checklist').replaceChildren(...rows); dialog.showModal();
+}
+function render() {
+  byId('month').textContent=monthLabel.format(months);
+  calendar.replaceChildren();
+  if(feedReady) {
+    const prefix=key(months).slice(0,7);
+    sayStatus([...entries.keys()].some(id=>id.startsWith(prefix) && id<=todayKey)?'':'No goal reports for this month.');
+  }
+  for(let i=0;i<months.getDay();i++) {
+    const empty=el('span'); empty.setAttribute('aria-hidden','true'); calendar.append(empty);
+  }
+  const y=months.getFullYear(), m=months.getMonth(), last=new Date(y,m+1,0).getDate();
+  for(let day=1;day<=last;day++) {
+    const d=new Date(y,m,day), id=key(d), future=id>todayKey, item=future?null:entries.get(id);
+    const tile=el(item?'button':'div','day'+(item?' reported':future?' future':''));
+    const stars=item ? starsFor(item.percent_completed) : null;
+    if(item)tile.type='button';
+    tile.dataset.date=id;
+    if(id===todayKey)tile.setAttribute('aria-current','date');
+    tile.setAttribute('aria-label',shortDate.format(d)+(item?', '+stars+' of 3 stars, '+item.percent_completed+'% completed, view details':future?', future date':', not reported'));
+    tile.append(el('span','number',day));
+    if(item) {
+      const rating=el('span','stars',stars?'★'.repeat(stars):'0★'); rating.setAttribute('aria-hidden','true');
+      const labels=el('span','labels'); labels.setAttribute('aria-hidden','true');
+      item.goals.slice(0,2).forEach(g=>labels.append(el('span','',g.title)));
+      tile.append(rating,labels);
+      tile.addEventListener('click',()=>openDetails(d,item,tile));
+    }
+    calendar.append(tile);
+  }
+}
+byId('prev').addEventListener('click',()=>{months=new Date(months.getFullYear(),months.getMonth()-1,1);render();});
+byId('next').addEventListener('click',()=>{months=new Date(months.getFullYear(),months.getMonth()+1,1);render();});
+dialog.addEventListener('close',()=>previousFocus?.focus());
+const feedStatus=byId('feed-status');
+let feedReady=false;
+function sayStatus(message) {
+  feedStatus.textContent=message;
+  feedStatus.hidden=!message;
+}
+async function loadReports() {
+  sayStatus('Loading goal reports…');
+  calendar.setAttribute('aria-busy','true');
+  try {
+    if(!ALLOWED_PUBLIC_FEEDS.includes(PUBLIC_FEED)) throw new Error('Unsupported feed URL');
+    const response=await fetch(PUBLIC_FEED,{
+      credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+      headers:{Accept:'application/json'},signal:AbortSignal.timeout(10000)
+    });
+    if(!response.ok) throw new Error('Feed unavailable');
+    acceptReports(await response.json());
+    feedReady=true;
+    render();
+  } catch {
+    sayStatus('Goal reports could not be loaded. Please try again later.');
+  } finally {
+    calendar.removeAttribute('aria-busy');
+  }
+}
+render();
+loadReports();
+</script>
+</body>
+</html>
