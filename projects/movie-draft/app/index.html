@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f9f9">
+  <meta name="description" content="A shared room for live movie auctions.">
+  <title>Movie Draft</title>
+  <link rel="icon" href="./assets/popcorn.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="app-bar"><button id="app-home" class="app-brand" aria-label="Movie Draft home"><img class="brand-logo" src="./assets/popcorn.png" width="32" height="32" alt=""><span>Movie Draft</span></button><div class="app-navigation"><span id="current-view-name" class="view-label">A room for your next picks</span><button id="menu-toggle" class="menu-toggle" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="navigation-dialog" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+  <main id="main-content" tabindex="-1">
+    <section id="home">
+      <div class="home-content"><p class="eyebrow home-kicker">THE NEXT PICK IS YOURS</p><h1>Movie Draft</h1><p class="intro-copy">A live auction for your next movie night.<br>Create a room, share the code, and start bidding.</p>
+        <p id="event-notice" class="notice" role="status" hidden></p>
+        <div class="home-actions"><button id="open-create" class="button primary">Create Lobby</button><button id="open-join" class="button secondary">Join Lobby</button></div>
+        <div id="resume-banner" class="resume-banner" hidden><p id="resume-label"></p><button id="resume-session" class="text-button">Resume lobby →</button></div>
+        <p class="home-note">No accounts needed. Join from a phone, tablet, or laptop.</p>
+      </div>
+    </section>
+    <section id="lobby" class="lobby" hidden>
+      <div class="lobby-heading"><div><p class="eyebrow">YOUR ROOM</p><h1 id="lobby-title">Connecting to your lobby</h1></div><div class="lobby-meta"><button id="copy-invite" class="code-badge" title="Copy invite link">Lobby code <strong id="lobby-code">—</strong><span aria-hidden="true">⧉</span></button><span id="connection" class="connection" role="status">Connecting…</span></div></div>
+      <div id="offline-banner" class="notice" role="status" hidden>Reconnecting. Bidding is disabled until you are back in sync. The server’s clock keeps running.</div>
+
+      <section id="view-setup" hidden aria-labelledby="setup-title">
+        <div class="section-heading"><div><h2 id="setup-title">Set up your draft</h2><p>Add your movies, invite everyone, and choose your rules.</p></div><button id="go-draft" class="button primary">Go to draft →</button></div>
+        <div class="setup-grid"><section class="panel items-panel"><div class="panel-heading"><h3>Draft items</h3><span id="item-count" class="count-badge">0</span></div>
+          <div class="import-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V7m-9 9 9-9 9 9M8 29v12h32V29"/></svg><div><h4>Upload your draft</h4><p>Import a CSV or JSON file with titles and optional image URLs.</p></div><label class="button secondary file-button">Choose file<input id="import-file" type="file" accept=".csv,.json,application/json,text/csv"></label></div>
+          <div class="import-links"><button id="download-template" class="text-button">Download CSV template ↓</button><span>Up to 500 items · 1 MB max</span></div>
+          <form id="item-form" class="item-form"><label>Movie or item title<input id="item-title" maxlength="100" placeholder="e.g. The Princess Bride" required></label><label><span>Image URL <span class="optional">optional</span></span><input id="item-image" type="url" maxlength="2048" placeholder="https://…"></label><button type="submit" class="button primary">Add item</button></form>
+          <ol id="setup-items" class="setup-items"></ol>
+        </section>
+        <section class="panel settings-panel"><div class="panel-heading"><h3>Draft settings</h3><span class="eyebrow">HOST ONLY</span></div>
+          <form id="settings-form"><fieldset id="settings-fields"><div class="settings-grid">
+            <label><span>Countdown length <span class="optional">seconds</span></span><input name="duration" type="number" min="5" max="3600" step="1" required></label>
+            <label>Starting points<input name="budget" type="number" min="0" max="1000000" step="1" required><small>Budget for the whole draft. 0 = unlimited.</small></label>
+            <label>Opening bid<input name="startingBid" type="number" min="1" max="1000000" step="1" required></label>
+            <label>Minimum increase<input name="minIncrement" type="number" min="1" max="1000000" step="1" required></label>
+            <label><span>Late-bid extension <span class="optional">seconds</span></span><input name="antiSnipe" type="number" min="0" max="60" step="1" required><small>Time left after a late bid. 0 = fixed deadline.</small></label>
+            <label>Lobby capacity<input name="maxPlayers" type="number" min="2" max="50" step="1" required></label>
+            <label class="full-width">Quick bid buttons<input name="increments" placeholder="1, 2, 5" required><small>1–5 comma-separated increases.</small></label>
+            <label class="checkbox full-width"><input name="allowPointAdjustments" type="checkbox"><span>Allow the host to adjust player points<small>Every adjustment is recorded in the recap.</small></span></label>
+          </div><button type="submit" class="button primary">Save settings</button></fieldset><p id="settings-help" class="footnote">Settings can change between rounds.</p></form>
+        </section></div>
+      </section>
+      <section id="view-draft" aria-label="Live draft">
+        <div class="draft-grid">
+          <section class="panel draft-stage" aria-label="Current round"><div class="round-top"><span id="round-number" class="eyebrow">WAITING TO START</span><span id="round-status" class="status-pill">WAITING</span></div>
+            <h2 id="round-title">Ready for the first pick?</h2><p id="round-subtitle" class="muted">The host will start the first round.</p>
+            <div class="round-focus"><div class="round-art"><img id="round-image" src="./assets/draft-placeholder.svg" alt="" referrerpolicy="no-referrer"><span id="image-caption">Movie Draft</span></div>
+            <div class="clock-wrap"><svg class="clock-ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="73" class="ring-track"/><circle id="ring-progress" cx="80" cy="80" r="73" class="ring-progress"/></svg><div><div id="timer" class="timer" role="timer" aria-label="Time remaining">—</div><span id="timer-caption">READY WHEN YOU ARE</span></div></div>
+            </div><div class="bid-panel"><div class="bid-summary"><div><span class="eyebrow">CURRENT BID</span><div class="bid-amount"><strong id="current-bid">0</strong><span>points</span></div></div><div class="leader-info"><span class="eyebrow">BID BY</span><strong id="leader-name">No bids yet</strong></div></div>
+              <div class="bid-buttons"><div id="quick-bids" class="quick-bids"></div><button id="open-custom" class="custom-button">Custom<span>Total bid</span></button></div>
+              <p id="my-budget" class="budget-line"></p><p id="bid-help" class="footnote" role="status">Bidding opens when the round starts.</p>
+            </div>
+          </section>
+          <details class="panel leaderboard-panel responsive-panel" open><summary class="panel-heading"><h2>Leaderboard</h2><span id="player-count" class="count-badge">0</span></summary><div class="panel-body"><p class="panel-description">Picks won · points remaining</p><ol id="players" class="players"></ol><div class="rules-summary"><h3>Draft rules</h3><p id="rules-summary"></p></div><details class="bid-trail"><summary>Bid history</summary><ol id="bid-feed" class="bid-feed"></ol></details></div></details>
+          <details class="panel order-panel responsive-panel" open><summary class="panel-heading"><h2>Draft order</h2><span id="queue-count" class="count-badge">0</span></summary><div class="panel-body"><p class="panel-description">Previous, current, and up next.</p><ol id="draft-order" class="draft-order"></ol></div></details>
+        </div>
+        <details id="host-controls" class="panel host-controls responsive-panel" open hidden><summary class="panel-heading"><h2>Host controls</h2><span class="eyebrow">HOST ONLY</span></summary><div class="host-body">
+          <div id="next-item-bar" class="next-item-bar" hidden><div><span class="eyebrow">UP NEXT</span><strong id="next-item-name"></strong></div><button id="start-next" class="button primary">Start next item →</button></div>
+          <form id="round-form" class="round-form"><label>Round title<input id="next-title" maxlength="100" placeholder="Enter a title to start a manual round" required></label><label class="round-image-input"><span>Image URL <span class="optional">optional</span></span><input id="next-image" type="url" maxlength="2048" placeholder="https://…"></label><button id="start-round" type="submit" class="button primary">Start round</button></form>
+          <div class="host-actions"><button id="pause-round" class="button secondary">Pause clock</button><button id="end-round" class="button secondary">End & award</button><button id="cancel-round" class="text-button danger">Cancel round</button><button id="lock-lobby" class="text-button">Lock lobby</button><button id="adjust-points" class="text-button" hidden>Adjust points</button><button id="finish-draft" class="button secondary">Finish draft</button><button id="edit-settings" class="text-button">Draft settings</button></div></div>
+        </details>
+      </section>
+      <section id="view-recap" hidden aria-labelledby="recap-title"><div class="section-heading"><div><p class="eyebrow" id="recap-status">THE DRAFT SO FAR</p><h2 id="recap-title">Draft recap</h2><p>Every pick, every bid, and the final numbers.</p></div><button id="export" class="button secondary" hidden>Export results ↓</button></div>
+        <div id="recap-stats" class="recap-stats"></div><div class="recap-grid"><section class="panel"><div class="panel-heading"><h3>Draft activity</h3><span class="eyebrow">IN ORDER</span></div><label class="activity-filter">Show<select id="activity-filter"><option value="all">All activity</option><option value="rounds">Round results</option><option value="bids">Bids</option><option value="points">Point adjustments</option></select></label><ol id="recap-activity" class="recap-activity"></ol><button id="more-activity" class="text-button" hidden>Show more activity</button></section>
+          <section class="panel"><div class="panel-heading"><h3>Player totals</h3></div><p class="panel-description">Ranked by picks won. Equal counts share a rank.</p><div id="recap-leaderboard"></div><h3 class="subheading">Completed rounds</h3><div id="history" class="history"></div></section></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="navigation-dialog" class="navigation-dialog" aria-labelledby="navigation-title"><button class="dialog-close" data-close="navigation-dialog" aria-label="Close navigation">×</button><p class="eyebrow">YOUR LOBBY</p><h2 id="navigation-title">Where to?</h2><nav class="menu-links" aria-label="Lobby views"><button id="tab-draft" data-view="draft" aria-current="page"><span>Live draft</span><small>The clock & bidding</small></button><button id="tab-setup" data-view="setup" hidden><span>Settings</span><small>Items & house rules</small></button><button id="tab-recap" data-view="recap"><span>Recap</span><small>Results & activity</small></button></nav><button id="leave" class="text-button">Back to home</button></dialog>
+  <dialog id="entry-dialog" aria-labelledby="entry-title"><button class="dialog-close" data-close="entry-dialog" aria-label="Close">×</button><p class="eyebrow">MOVIE DRAFT</p><h2 id="entry-title">Create a lobby</h2>
+    <form id="create-form"><label>Your name<input name="name" autocomplete="nickname" maxlength="32" placeholder="Kameron" required></label><label>Draft name<input name="title" maxlength="80" value="Family movie draft" required></label><label class="checkbox"><input name="hostPlays" type="checkbox" checked><span>I’m drafting, too</span></label><button class="button primary" type="submit">Create Lobby</button></form>
+    <form id="join-form" hidden><label>Your name<input name="name" autocomplete="nickname" maxlength="32" placeholder="Your name" required></label><label>Lobby code<input name="code" id="join-code" class="code-input" maxlength="8" minlength="8" placeholder="A1B2C3D4" autocapitalize="characters" spellcheck="false" required></label><button class="button primary" type="submit">Join Lobby</button></form>
+  </dialog>
+  <dialog id="custom-dialog" aria-labelledby="custom-title"><button class="dialog-close" data-close="custom-dialog" aria-label="Close">×</button><p class="eyebrow">PLACE A BID</p><h2 id="custom-title">Your total bid</h2><p id="custom-context"></p><form id="custom-bid-form"><label>Total points<input id="custom-amount" type="number" step="1" min="1" max="1000000" inputmode="numeric" required></label><p class="footnote">Enter the full bid amount, not an increase. Bidding continues while this window is open.</p><button id="custom-submit" class="button primary" type="submit">Place bid</button></form></dialog>
+  <dialog id="points-dialog" aria-labelledby="points-title"><button class="dialog-close" data-close="points-dialog" aria-label="Close">×</button><p class="eyebrow">HOST CONTROL</p><h2 id="points-title">Adjust player points</h2><form id="points-form"><label>Player<select id="points-player"></select></label><label>Point adjustment<input id="points-amount" type="number" min="-1000000" max="1000000" step="1" placeholder="10 to add, −10 to remove" required></label><label>Reason<input id="points-reason" maxlength="120" required></label><p class="footnote">Changes are visible to everyone in the recap. Spent points and the leading bid are protected.</p><button class="button primary" type="submit">Apply adjustment</button></form></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><form method="dialog"><p class="eyebrow">HOST CONTROL</p><h2 id="confirm-title"></h2><p id="confirm-copy"></p><div class="dialog-actions"><button value="cancel" class="button secondary">Go back</button><button value="confirm" class="button primary">Confirm</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual" hidden></div><noscript>Enable JavaScript to join the draft and synchronize bids.</noscript>
+</body>
+</html>

@@ -3,3 +3,6 @@
 .RData
 .Ruserdata/
 /projects/conference/python-scripts/backups/
+
+# Extracted tools shared by local project hosts
+/scripts/.cache/

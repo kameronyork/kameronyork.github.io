@@ -1,0 +1,20 @@
+{
+  "name": "kameron-york-movie-draft",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A small, server-authoritative live auction for family draft nights.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node host/index.js",
+    "start:internet": "node host/internet.js",
+    "test": "node --test tests/unit/*.test.js",
+    "test:browser": "playwright test --config tests/playwright.config.js",
+    "check": "npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}

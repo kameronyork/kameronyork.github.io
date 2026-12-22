@@ -11,3 +11,9 @@ A static site hosted by GitHub Pages. Edit the served HTML, CSS, and JavaScript 
 - Legacy include URLs are retained for compatibility; published pages no longer use them. The former R Markdown page sources and knit script are available in Git history.
 
 For local testing, run `python3 -m http.server` from the repository root. Review mobile navigation, links, and interactive pages before pushing to `main`, the GitHub Pages source.
+
+## Live Movie Draft app
+
+The static app lives at [projects/movie-draft/app/](projects/movie-draft/app/) and is published at **https://kameronyork.com/projects/movie-draft/app/**. It needs no RMarkdown knitting or application build. Run `projects\movie-draft\app\host\Start.cmd` on your Windows computer to host an event and generate its invite link. Keep that computer online during the draft.
+
+See the [app README](projects/movie-draft/app/README.md) for hosting and development, and [scripts/README.md](scripts/README.md) for the shared runtime and tunnel tools. Private event data, caches, and dependencies are Git-ignored.
