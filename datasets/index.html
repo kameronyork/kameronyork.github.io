@@ -2,19 +2,19 @@
 <html lang="en-us">
   <head>
     <meta charset="utf-8">
-    <title>Datasets</title>
+    <title>General Conference Dataset and Scripture CSV Downloads</title>
     <!-- SHARE PREVIEW: edit this block directly; scripts never generate these tags. -->
 <link rel="canonical" href="https://kameronyork.com/datasets/">
-<meta name="description" content="Datasets | Kameron York">
+<meta name="description" content="Download General Conference talk and scripture quotation datasets, a talk index with official links, and scripture verses. See coverage and usage examples.">
 <meta property="og:site_name" content="Kameron York">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Datasets">
-<meta property="og:description" content="Datasets | Kameron York">
+<meta property="og:title" content="General Conference Dataset and Scripture CSV Downloads">
+<meta property="og:description" content="Download General Conference talk and scripture quotation datasets, a talk index with official links, and scripture verses. See coverage and usage examples.">
 <meta property="og:url" content="https://kameronyork.com/datasets/">
 <meta property="og:image" content="https://kameronyork.com/assets/img/icon.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Datasets">
-<meta name="twitter:description" content="Datasets | Kameron York">
+<meta name="twitter:title" content="General Conference Dataset and Scripture CSV Downloads">
+<meta name="twitter:description" content="Download General Conference talk and scripture quotation datasets, a talk index with official links, and scripture verses. See coverage and usage examples.">
 <meta name="twitter:image" content="https://kameronyork.com/assets/img/icon.png">
 <meta name="generator" content="Hugo 0.74.3">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +31,89 @@
     <script src="../assets/vendor/match-height/jquery.matchHeight-min.js"></script>
     <script src="../assets/vendor/highlight/highlight.pack.js"></script>
     <script src="../assets/static/7f9a2d4c01e79920.js"></script>
-  <link rel="stylesheet" href="../assets/css/site-shell.css"><script src="../assets/js/site-shell.js" defer></script></head>
+  <link rel="stylesheet" href="../assets/css/site-shell.css"><script src="../assets/js/site-shell.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "@id": "https://kameronyork.com/datasets/#general-conference-dataset",
+      "url": "https://kameronyork.com/datasets/#general-conference-dataset",
+      "name": "General Conference talks dataset",
+      "description": "4,080 CSV rows, April 1971 through October 2026. Each row records a talk's title, speaker, conference date and session, source link, text and footnotes. To isolate the October 2026 conference, filter year to 2026 and month to October.",
+      "creator": {
+        "@type": "Person",
+        "name": "Kameron York",
+        "url": "https://kameronyork.com/"
+      },
+      "temporalCoverage": "1971-04/2026-10",
+      "isBasedOn": "https://www.churchofjesuschrist.org/study/general-conference",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://kameronyork.com/datasets/general-conference-talks.csv"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://kameronyork.com/datasets/#general-conference-talk-index",
+      "url": "https://kameronyork.com/datasets/#general-conference-talk-index",
+      "name": "General Conference Talk Index",
+      "description": "4,080 CSV rows, April 1971 through October 2026. A lightweight index for bibliographies, citations and finding talks. It includes the talk ID, year, month, day, session, speaker, title and official source hyperlink, without talk text or footnotes. Join its id field to the talk_id field in the quotation CSV.",
+      "creator": {
+        "@type": "Person",
+        "name": "Kameron York",
+        "url": "https://kameronyork.com/"
+      },
+      "temporalCoverage": "1971-04/2026-10",
+      "isBasedOn": "https://www.churchofjesuschrist.org/study/general-conference",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://kameronyork.com/datasets/conference-talk-hyperlinks.csv"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://kameronyork.com/datasets/#general-conference-quotes",
+      "url": "https://kameronyork.com/datasets/#general-conference-quotes",
+      "name": "General Conference scripture quotations",
+      "description": "38,423 CSV rows, dated April 1971 into October 2023. This older snapshot connects scripture references to talks. The collection method distinguished quotations from references introduced as “see” or “see also.” Some records don't specify a verse. Join talk_id here to id in the talk index.",
+      "creator": {
+        "@type": "Person",
+        "name": "Kameron York",
+        "url": "https://kameronyork.com/"
+      },
+      "temporalCoverage": "1971-04/2023-10",
+      "isBasedOn": "https://www.churchofjesuschrist.org/study/general-conference",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://kameronyork.com/datasets/conference-quotes.csv"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://kameronyork.com/datasets/#scripture-verses",
+      "url": "https://kameronyork.com/datasets/#scripture-verses",
+      "name": "Scripture verses",
+      "description": "42,002 CSV rows. Verse text and references from the Old Testament, New Testament, Book of Mormon, Doctrine and Covenants, and Pearl of Great Price. Use overall_book, book, chapter, and verse to locate a passage.",
+      "creator": {
+        "@type": "Person",
+        "name": "Kameron York",
+        "url": "https://kameronyork.com/"
+      },
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://kameronyork.com/datasets/scripture-verses.csv"
+      }
+    }
+  ]
+}
+</script>
+</head>
   <body>
     <header class="shadow-bottom sticky-top bg-white">
       <nav class="navbar navbar-expand-md navbar-light" data-site-header="">
@@ -53,13 +135,30 @@
           <div class="col-lg-1"></div> <!-- Empty column for the left placeholder -->
           <div class="col-lg-10">
             <div class="p-lg-5 p-4 bg-white">
-              <h2 class="mb-5">Datasets</h2>
+              <h2 class="mb-5">General Conference and scripture datasets</h2>
               <div class="content">
-                <ul>
-                  <li><a href="conference-quotes.csv" target="_blank">General Conference Quotes</a>: a csv file of every scripture quoted in General Conference.  To be included a scripture must be included in quotes, not just a "see also" link in footnotes.</li>
-                  <li><a href="general-conference-talks.csv" target="_blank">Conference Talks</a>: All General Conference talks - along with their footnotes - since 1971.</li>
-                  <li><a href="scripture-verses.csv" target="_blank">Scripture Verses</a>: A csv file of every verse of scripture in the standard works.</li>
-                </ul>
+                <p>I compile these datasets to support General Conference analysis and scripture research. I aim to update the conference CSVs after each conference. The actual coverage of each download is listed below.</p>
+                <section id="general-conference-dataset" class="mb-4">
+                  <h3>General Conference talks dataset (CSV)</h3>
+                  <p><strong>4,080 CSV rows, April 1971 through October 2026.</strong> Each row records a talk's title, speaker, conference date and session, source link, text and footnotes. To isolate the October 2026 conference, filter <code>year</code> to <code>2026</code> and <code>month</code> to <code>October</code>.</p>
+                  <p><a href="general-conference-talks.csv" target="_blank" rel="noopener">Download General Conference talks dataset (CSV)</a> · <a href="../blog/quote-collecting.html">How I collected the General Conference data</a></p>
+                </section>
+                <section id="general-conference-talk-index" class="mb-4">
+                  <h3>General Conference Talk Index (CSV)</h3>
+                  <p><strong>4,080 CSV rows, April 1971 through October 2026.</strong> A lightweight index for bibliographies, citations and finding talks. It includes the talk ID, year, month, day, session, speaker, title and official source hyperlink, without talk text or footnotes. Join its <code>id</code> field to the <code>talk_id</code> field in the quotation CSV.</p>
+                  <p><a href="conference-talk-hyperlinks.csv" target="_blank" rel="noopener">Download General Conference Talk Index (CSV)</a> · <a href="../blog/quote-collecting.html">How I collected the General Conference data</a></p>
+                </section>
+                <section id="general-conference-quotes" class="mb-4">
+                  <h3>General Conference scripture quotations (CSV)</h3>
+                  <p><strong>38,423 CSV rows, dated April 1971 into October 2023.</strong> This older snapshot connects scripture references to talks. The collection method distinguished quotations from references introduced as “see” or “see also.” Some records don't specify a verse. Join <code>talk_id</code> here to <code>id</code> in the talk index.</p>
+                  <p><a href="conference-quotes.csv" target="_blank" rel="noopener">Download General Conference scripture quotations (CSV)</a> · <a href="../blog/quote-collecting.html">How I collected the General Conference data</a></p>
+                </section>
+                <section id="scripture-verses" class="mb-4">
+                  <h3>Scripture verses (CSV)</h3>
+                  <p><strong>42,002 CSV rows.</strong> Verse text and references from the Old Testament, New Testament, Book of Mormon, Doctrine and Covenants, and Pearl of Great Price. Use <code>overall_book</code>, <code>book</code>, <code>chapter</code>, and <code>verse</code> to locate a passage.</p>
+                  <p><a href="scripture-verses.csv" target="_blank" rel="noopener">Download Scripture verses (CSV)</a></p>
+                </section>
+                <section class="mb-4"><h3>Sources, attribution and reuse</h3><p>Compiled by Kameron York. The General Conference data draws on <a href="https://www.churchofjesuschrist.org/study/general-conference">the official General Conference library</a>. You are welcome to reuse my compiled conference metadata and derived data with attribution. Suggested citation: Kameron York, General Conference Talk Index, accessed [date]. Please respect the rights and applicable terms of the original publishers for talk text, scripture text, footnotes and other third-party material. This permission covers my compilation and derived data, not rights owned by others.</p></section>
               </div>
               <nav class="pagination mt-3"><a class="nav nav-prev" href="../"><span class="d-none d-md-block">Home</span></a><a class="nav nav-next" href="../projects/"><span class="d-none d-md-block">Projects</span><i class="ti-arrow-right ml-2"></i></a></nav>
             </div>

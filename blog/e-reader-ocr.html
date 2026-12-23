@@ -10,20 +10,20 @@
 
 
 
-<title>Building a Pocket-Sized Library</title>
+<title>How I Converted Scanned PDFs to EPUB with Python and Calibre</title>
 
 <!-- SHARE PREVIEW: edit this block directly; scripts never generate these tags. -->
 <link rel="canonical" href="https://kameronyork.com/blog/e-reader-ocr.html">
-<meta name="description" content="Using Python code and a pocket-sized e-reader to start reading on the go.">
+<meta name="description" content="My DIY book-scanning workflow: scan paper pages with an iPhone, crop and OCR the PDF with Python, and clean up the EPUB in Calibre.">
 <meta property="og:site_name" content="Kameron York">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Building a Pocket-Sized Library">
-<meta property="og:description" content="Using Python code and a pocket-sized e-reader to start reading on the go.">
+<meta property="og:title" content="How I Converted Scanned PDFs to EPUB with Python and Calibre">
+<meta property="og:description" content="My DIY book-scanning workflow: scan paper pages with an iPhone, crop and OCR the PDF with Python, and clean up the EPUB in Calibre.">
 <meta property="og:url" content="https://kameronyork.com/blog/e-reader-ocr.html">
 <meta property="og:image" content="https://kameronyork.com/assets/img/ocr-header.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Building a Pocket-Sized Library">
-<meta name="twitter:description" content="Using Python code and a pocket-sized e-reader to start reading on the go.">
+<meta name="twitter:title" content="How I Converted Scanned PDFs to EPUB with Python and Calibre">
+<meta name="twitter:description" content="My DIY book-scanning workflow: scan paper pages with an iPhone, crop and OCR the PDF with Python, and clean up the EPUB in Calibre.">
 <meta name="twitter:image" content="https://kameronyork.com/assets/img/ocr-header.png">
 <script src="../assets/static/be245fcc9632775c.js"></script>
 <script src="../assets/static/jquery-ff1523fb7389539c.js"></script>
@@ -117,7 +117,9 @@
 
 
 
-<h1 class="title toc-ignore">Building a Pocket-Sized Library</h1>
+<h1 class="title toc-ignore">How I Converted Scanned PDFs to EPUB with Python and Calibre</h1>
+<p>I turned a scanned paperback into a reflowable EPUB for my e-reader. I scanned the pages on my iPhone, cropped out page numbers and headers, extracted text with Python OCR, and cleaned up the EPUB in Calibre.</p>
+<ol><li><a href="#scanning-books-to-pdfs">Scan the book to a PDF</a></li><li><a href="#learning-ocr">Crop the pages and run OCR with Python</a></li><li><a href="#clean-up-the-epub">Clean up the EPUB in Calibre</a></li><li><a href="#conclusion">Download the sample Python project</a></li></ol>
 
 </div>
 
@@ -141,23 +143,17 @@ Management” (DRM)-free e-books. That means I can’t download Libby or
 Kindle e-books to read. I would need to find DRM-free e-books—which are
 usually really old, or books whose publishers actively decided not to
 implement DRM—or I would have to create my own.</p>
-<p>After talking with a copyright expert, I became determined to scan my
-personal book library onto this e-reader. If I physically own the books,
-create the DRM-free EPUB files myself, and don’t distribute them in any
-way, then I would be legally in the clear.</p>
+<p>This was a personal project using books from my own shelf. Check what you have permission to digitize before trying it. The sample download is the project code, not my finished book EPUBs.</p>
 <p>Once again, there was only one problem: I had no idea how to do
 this!</p>
 <hr>
 </div>
 <div id="scanning-books-to-pdfs" class="section level4">
-<h4>Scanning Books to PDFs</h4>
+<h2>Scan a paperback to PDF with a cardboard book holder</h2>
 <p>Book scanning is an expensive hobby! There are plenty of purchasable
 solutions that will run you $1,000 or more. I felt discouraged seeing
 these prices since I wanted to minimize costs in this project.</p>
-<p>Then I stumbled upon a
-<a href="https://www.instructables.com/Bargain-Price-Book-Scanner-From-A-Cardboard-Box/">tutorial
-about a homemade solution</a>. I figured I could handle building
-that!</p>
+<p>My book holder was inspired by the Instructables tutorial <a href="https://www.instructables.com/Bargain-Price-Book-Scanner-From-A-Cardboard-Box/">Bargain-Price Book Scanner From a Cardboard Box</a>. I followed its cardboard-box idea and adapted the setup for iPhone scanning.</p>
 <p>I got to work cutting up a cardboard box for a base. This would hold
 the book in position so I could scan the pages. The tutorial used a
 camera on a tripod to scan the pages. In my implementation, I used the
@@ -185,7 +181,7 @@ extract the words from the pages.</p>
 <hr>
 </div>
 <div id="learning-ocr" class="section level4">
-<h4>Learning OCR</h4>
+<h2>Crop the pages and run OCR with Python</h2>
 <p>Thankfully, extracting words from PDF pages is a well-trodden path!
 Optical Character Recognition (OCR) is the process by which companies
 like Google, Microsoft, and others make PDFs searchable and
@@ -203,6 +199,7 @@ would split the PDF into image files, from which I could crop out just
 the text I wanted to OCR. Once I had the cropped text images, I could
 pass them through my OCR process.</p>
 <p>This worked amazingly well!</p>
+<h2 id="clean-up-the-epub">Clean up the EPUB in Calibre</h2>
 <p>Of course, there were still some common issues, like particles of
 dust being interpreted as punctuation or page bleed-through being
 extracted as Chinese characters or nonsense text. I started using black
@@ -220,7 +217,7 @@ The finished EPUB loaded onto my pocket-sized e-reader.
 <hr>
 </div>
 <div id="conclusion" class="section level4">
-<h4>Conclusion</h4>
+<h2>Download the sample Python project</h2>
 <p>At the time of writing, I have six EPUB files loaded onto my
 pocket-sized e-reader. I’m still working through reading all of them! I
 read far more frequently than I used to. Having my current book in my
@@ -240,8 +237,7 @@ surpassed the quality of tried-and-true OCR methods for this kind of
 task.</p>
 <p>If you would like to use the code I created in this project to create
 an EPUB file from a PDF,
-<a href="../docs/zip-files/book2epub_sample.zip">click
-here</a>. That’s a starter ZIP file for the Python project I’ve been
+<a href="../docs/zip-files/book2epub_sample.zip">download the sample Python project (ZIP)</a>. That’s a starter ZIP file for the Python project I’ve been
 using to create my EPUB files.</p>
 <p>Best of luck on your e-reader journey!</p>
 </div>
