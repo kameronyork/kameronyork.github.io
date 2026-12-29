@@ -192463,5 +192463,35 @@
         "Estimated":"",
         "IMDB_ID":"rl4489473",
         "Title":"The Only Living Pickpocket in New York"
+    },
+    {
+        "Date":"2026-12-28",
+        "DOW":"",
+        "Rank":"1",
+        "Daily":"$8,575,000",
+        "%\u00b1 YD":"-33.5%",
+        "%\u00b1 LW":"",
+        "Theaters":"3,757",
+        "Avg":"$2,282",
+        "To Date":"$64,187,087",
+        "Day":"",
+        "Estimated":"",
+        "IMDB_ID":"rl504528897",
+        "Title":"Jumanji: Open World"
+    },
+    {
+        "Date":"2026-12-28",
+        "DOW":"",
+        "Rank":"2",
+        "Daily":"$253,744",
+        "%\u00b1 YD":"-45.6%",
+        "%\u00b1 LW":"-67.1%",
+        "Theaters":"1,275",
+        "Avg":"$199",
+        "To Date":"$27,234,316",
+        "Day":"",
+        "Estimated":"",
+        "IMDB_ID":"rl3135209473",
+        "Title":"Zero A.D.: The Birth of Christ"
     }
 ]
