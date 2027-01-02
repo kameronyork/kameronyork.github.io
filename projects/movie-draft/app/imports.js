@@ -23,6 +23,12 @@ export function parseCSV(text) {
   if (field || row.length || closed) { row.push(field); rows.push(row); }
   return rows.filter(row => row.some(cell => cell.trim()));
 }
+
+export function releaseId(value) {
+  const id = typeof value === 'string' ? value.trim() : '';
+  return /^rl[0-9]+$/.test(id) ? id : '';
+}
+
 export function parseDraftFile(text, filename) {
   let items;
   if (/\.json$/i.test(filename)) {
@@ -35,10 +41,11 @@ export function parseDraftFile(text, filename) {
     const header = rows.shift()?.map(s => s.trim().toLowerCase());
     const title = header?.findIndex(name => ['movie title', 'title'].includes(name));
     const image = header?.findIndex(name => ['image url', 'imageurl'].includes(name));
+    const release = header?.findIndex(name => ['release', 'imdb_id'].includes(name));
     if (title === undefined || title < 0) throw new Error('CSV needs a Movie Title or title column. Add an optional Image URL column for images.');
     items = rows.map((row, i) => {
       if (row.length !== header.length) throw new Error(`CSV row ${i + 2} has ${row.length} fields; expected ${header.length}.`);
-      return { title: row[title], imageUrl: image >= 0 ? row[image] : '' };
+      return { title: row[title], imageUrl: image >= 0 ? row[image] : '', imdb_id: release >= 0 ? row[release] : '' };
     });
   } else throw new Error('Choose a .csv or .json file.');
   if (!items.length || items.length > 500) throw new Error('Import between 1 and 500 items at a time.');
@@ -52,6 +59,7 @@ export function parseDraftFile(text, filename) {
       try { const url = new URL(imageUrl); if (url.protocol !== 'https:' || url.username || url.password) throw 0; }
       catch { throw new Error(`Item ${i + 1} needs an HTTPS image URL without credentials.`); }
     }
-    return { title: title.trim(), imageUrl };
+    const id = releaseId(item.imdb_id ?? item.Release);
+    return { title: title.trim(), imageUrl, ...(id ? { imdb_id: id } : {}) };
   });
 }

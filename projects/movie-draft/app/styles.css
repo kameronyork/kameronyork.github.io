@@ -201,6 +201,19 @@ fieldset { border: 0; margin: 0; padding: 0; }
 fieldset:disabled { opacity: .6; }
 .settings-panel .footnote { margin-top: 8px; }
 .empty { color: var(--text); font-size: 12px; padding: 12px 0; line-height: 1.7; }
+.scoring-export { margin-bottom: 14px; flex: 0 0 auto; }
+#view-recap:has(.scoring-export[open]:not([hidden])) { overflow-y: auto; }
+.scoring-export[open]:not([hidden]) ~ .recap-grid { min-height: 280px; }
+.scoring-export summary { cursor: pointer; font-weight: 500; }
+.scoring-export form { display: grid; gap: 12px; margin-top: 12px; }
+.scoring-export > p { margin: 8px 0 0; }
+.scoring-export .panel-description { margin-bottom: 0; }
+.scoring-export label, .scoring-export legend { font-size: 14px; }
+.scoring-export legend { margin-bottom: 6px; }
+.scoring-export .button { justify-self: start; }
+.scoring-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px 16px; }
+#scoring-release-fields { max-height: 200px; overflow: auto; padding: 3px; }
+#scoring-json { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 5px; resize: vertical; font: 14px/1.4 monospace; color: var(--ink); }
 .recap-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; flex: 0 0 auto; }
 .stat-card { border-bottom: 1px solid var(--line); padding: 8px 0 14px; }
 .stat-card strong { display: block; font-size: 28px; font-weight: 500; letter-spacing: -1px; font-variant-numeric: tabular-nums; }

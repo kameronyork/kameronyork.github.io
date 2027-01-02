@@ -1,4 +1,4 @@
-import { parseDraftFile } from './imports.js';
+import { parseDraftFile, releaseId } from './imports.js';
 import { connection, inviteLink } from './connection.js';
 
 const $ = id => document.getElementById(id);
@@ -11,6 +11,7 @@ const uid = () => typeof crypto.randomUUID === 'function' ? crypto.randomUUID() 
 const placeholder = './assets/draft-placeholder.svg';
 let session = null, state = null, connected = false, pending = false, generation = 0, pollController = null;
 let clockAnchor = { server: Date.now(), local: performance.now() }, lastSync = 0, toastTimer, settingsSignature = '', view = 'draft', activityLimit = 100, customRoundId = null;
+let scoringKey = '';
 const serverNow = () => clockAnchor.server + performance.now() - clockAnchor.local;
 const storageRead = (kind, key) => { try { return JSON.parse(window[kind].getItem(key)); } catch { return null; } };
 const stored = storageRead('localStorage', sessionKey);
@@ -70,6 +71,7 @@ function acceptSnapshot(next) {
 }
 async function enterSession(next, initialView) {
   generation++; pollController?.abort(); session = next; state = null; settingsSignature = ''; lastSync = 0;
+  scoringKey = ''; $('scoring-export').open = false;
   try {
     sessionStorage.setItem(sessionKey, JSON.stringify(next)); localStorage.setItem(sessionKey, JSON.stringify(next));
     if (initialView) sessionStorage.setItem(`${sessionKey}:view`, JSON.stringify(initialView));
@@ -252,6 +254,7 @@ setInterval(updateTimer, 100);
 
 function renderRecap() {
   const completed = state.rounds.filter(r => r.status === 'ended'), awarded = completed.filter(r => r.leaderId);
+  renderScoringExport(awarded);
   $('recap-status').textContent = state.endedAt !== null ? 'DRAFT COMPLETE' : 'THE DRAFT SO FAR';
   const stats = [[awarded.length, 'Picks awarded'], [state.members.filter(m => m.canBid).length, 'Drafters'], [state.rounds.reduce((n, r) => n + r.bids.length, 0), 'Accepted bids'], [state.members.reduce((n, m) => n + m.spent, 0), 'Total points spent']];
   $('recap-stats').innerHTML = stats.map(([n, title]) => `<div class="stat-card"><strong>${number(n)}</strong><span>${title}</span></div>`).join('');
@@ -276,6 +279,58 @@ function renderRecap() {
   }).join('') || '<li class="empty">No matching activity yet.</li>';
   $('more-activity').hidden = filtered.length <= activityLimit;
 }
+
+function renderScoringExport(awarded) {
+  const host = state.hostId === session.memberId;
+  $('scoring-export').hidden = !host;
+  const finished = state.endedAt !== null;
+  const form = $('scoring-form');
+  $('scoring-locked').hidden = finished;
+  form.hidden = !finished || !host;
+  if (form.hidden) return;
+
+  const key = `${sessionKey}:scoring:${state.code}:${state.hostId}`;
+  if (scoringKey === key) return;
+  scoringKey = key;
+  const saved = storageRead('localStorage', key) || {};
+  form.elements.competition.value = saved.competition ?? '';
+  form.elements.pull_through.value = saved.pull_through ?? '';
+  const itemIds = new Map(state.items.map(item => [item.id, releaseId(item.imdb_id)]));
+  const purchases = awarded.map(round => ({ ...round, imdbId: itemIds.get(round.itemId) || '' }));
+  const missing = purchases.filter(round => !round.imdbId);
+  $('scoring-release-fields').innerHTML = missing.map(round => `<label>${round.number}. ${esc(round.title)}<input name="${esc(round.id)}" pattern="rl[0-9]+" placeholder="rl1234567890" required></label>`).join('');
+  $('scoring-releases').hidden = missing.length === 0;
+  for (const round of missing) form.elements.namedItem(round.id).value = saved[round.id] ?? '';
+  form.oninput = () => {
+    const fields = Object.fromEntries(new FormData(form));
+    const competition = fields.competition.trim();
+    const pull_through = fields.pull_through;
+    const ready = Boolean(competition && form.checkValidity());
+    $('scoring-help').hidden = ready;
+    $('scoring-output').hidden = !ready;
+    $('copy-scoring-json').hidden = !ready;
+    const rows = ready ? state.members.filter(member => member.canBid).map(member => ({
+      name: member.name,
+      pull_through,
+      competition,
+      movies: purchases.filter(round => round.leaderId === member.id).map(round => ({
+        title: round.title,
+        imdb_id: round.imdbId || releaseId(fields[round.id]),
+        points: round.currentBid
+      }))
+    })) : null;
+    $('scoring-json').value = rows ? JSON.stringify(rows, null, 2) : '';
+    try { localStorage.setItem(key, JSON.stringify(fields)); } catch {}
+  };
+  form.oninput();
+}
+
+$('scoring-form').addEventListener('submit', event => event.preventDefault());
+$('copy-scoring-json').addEventListener('click', async () => {
+  const output = $('scoring-json');
+  try { await navigator.clipboard.writeText(output.value); toast('Scoring JSON copied.'); }
+  catch { output.focus(); output.select(); toast('Scoring JSON selected. Copy it from the preview.'); }
+});
 
 function showEntry(kind) {
   $('entry-title').textContent = kind === 'create' ? 'Create a lobby' : 'Join a lobby';

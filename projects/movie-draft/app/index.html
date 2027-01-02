@@ -29,7 +29,7 @@
       <section id="view-setup" hidden aria-labelledby="setup-title">
         <div class="section-heading"><div><h2 id="setup-title">Set up your draft</h2><p>Add your movies, invite everyone, and choose your rules.</p></div><button id="go-draft" class="button primary">Go to draft →</button></div>
         <div class="setup-grid"><section class="panel items-panel"><div class="panel-heading"><h3>Draft items</h3><span id="item-count" class="count-badge">0</span></div>
-          <div class="import-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V7m-9 9 9-9 9 9M8 29v12h32V29"/></svg><div><h4>Upload your draft</h4><p>Import a CSV or JSON file with titles and optional image URLs.</p></div><label class="button secondary file-button">Choose file<input id="import-file" type="file" accept=".csv,.json,application/json,text/csv"></label></div>
+          <div class="import-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V7m-9 9 9-9 9 9M8 29v12h32V29"/></svg><div><h4>Upload your draft</h4><p>Import a CSV or JSON file with titles, optional image URLs, and release IDs.</p></div><label class="button secondary file-button">Choose file<input id="import-file" type="file" accept=".csv,.json,application/json,text/csv"></label></div>
           <div class="import-links"><button id="download-template" class="text-button">Download CSV template ↓</button><span>Up to 500 items · 1 MB max</span></div>
           <form id="item-form" class="item-form"><label>Movie or item title<input id="item-title" maxlength="100" placeholder="e.g. The Princess Bride" required></label><label><span>Image URL <span class="optional">optional</span></span><input id="item-image" type="url" maxlength="2048" placeholder="https://…"></label><button type="submit" class="button primary">Add item</button></form>
           <ol id="setup-items" class="setup-items"></ol>
@@ -68,6 +68,23 @@
         </details>
       </section>
       <section id="view-recap" hidden aria-labelledby="recap-title"><div class="section-heading"><div><p class="eyebrow" id="recap-status">THE DRAFT SO FAR</p><h2 id="recap-title">Draft recap</h2><p>Every pick, every bid, and the final numbers.</p></div><button id="export" class="button secondary" hidden>Export results ↓</button></div>
+        <details id="scoring-export" class="panel scoring-export" hidden>
+          <summary>Scoring JSON</summary>
+          <p id="scoring-locked" class="panel-description">Finish the draft to unlock the scoring export.</p>
+          <form id="scoring-form" hidden>
+            <div class="scoring-fields">
+              <label>Competition ID<input name="competition" type="text" placeholder="e.g. kamHolly1" required></label>
+              <label>Pull-through date<input name="pull_through" type="date" max="9999-12-31" required></label>
+            </div>
+            <fieldset id="scoring-releases" hidden>
+              <legend>Missing Box Office Mojo release IDs</legend>
+              <div id="scoring-release-fields" class="scoring-fields"></div>
+            </fieldset>
+            <p id="scoring-help" class="panel-description">Fill in the competition ID, pull-through date, and any missing release IDs to generate the JSON.</p>
+            <label id="scoring-output" hidden>Scoring JSON preview<textarea id="scoring-json" readonly spellcheck="false" rows="8"></textarea></label>
+            <button id="copy-scoring-json" class="button secondary" type="button" hidden>Copy JSON</button>
+          </form>
+        </details>
         <div id="recap-stats" class="recap-stats"></div><div class="recap-grid"><section class="panel"><div class="panel-heading"><h3>Draft activity</h3><span class="eyebrow">IN ORDER</span></div><label class="activity-filter">Show<select id="activity-filter"><option value="all">All activity</option><option value="rounds">Round results</option><option value="bids">Bids</option><option value="points">Point adjustments</option></select></label><ol id="recap-activity" class="recap-activity"></ol><button id="more-activity" class="text-button" hidden>Show more activity</button></section>
           <section class="panel"><div class="panel-heading"><h3>Player totals</h3></div><p class="panel-description">Ranked by picks won. Equal counts share a rank.</p><div id="recap-leaderboard"></div><h3 class="subheading">Completed rounds</h3><div id="history" class="history"></div></section></div>
       </section>

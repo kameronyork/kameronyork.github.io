@@ -1,6 +1,77 @@
 import { test, expect } from '@playwright/test';
 import { navigate, openHost } from './helpers.js';
 import { readFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+
+test('the host can copy scoring JSON for every drafter after finishing', async ({ page, request }) => {
+  async function post(path, data, token) {
+    const response = await request.post(path, { data, headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    expect(response.ok()).toBeTruthy();
+    return response.json();
+  }
+  const host = await post('/api/lobbies', { name: 'Host', hostPlays: false });
+  const path = `/api/lobbies/${host.code}`;
+  const player = await post(path + '/join', { name: 'Kam' });
+  await post(path + '/join', { name: 'Holly' });
+  const command = (type, fields, token = host.token) => post(path + '/commands', { requestId: randomUUID(), type, ...fields }, token);
+  const { state } = await command('itemsAdd', { items: [{ title: 'Bird', imdb_id: 'rl2987819009' }] });
+  async function award(fields, amount) {
+    const { state } = await command('start', fields);
+    const roundId = state.rounds.at(-1).id;
+    await command('bid', { roundId, expectedBid: 0, amount }, player.token);
+    await command('end', { roundId });
+  }
+  await award({ itemId: state.items[0].id }, 1);
+  await award({ title: 'Red One' }, 7);
+  const unbid = await command('start', { title: 'No bids' });
+  await command('end', { roundId: unbid.state.rounds.at(-1).id });
+  const cancelled = await command('start', { title: 'Cancelled' });
+  const roundId = cancelled.state.rounds.at(-1).id;
+  await command('bid', { roundId, expectedBid: 0, amount: 5 }, player.token);
+  await command('cancel', { roundId });
+
+  await page.addInitScript(session => sessionStorage.setItem(`family-draft:${location.origin}`, JSON.stringify(session)), host);
+  await page.goto(`/?lobby=${host.code}`);
+  await expect(page.locator('#connection')).toHaveText('In sync');
+  await navigate(page, 'recap');
+  const summary = page.locator('#scoring-export summary');
+  await summary.click();
+  await expect(page.locator('#scoring-locked')).toBeVisible();
+  await expect(page.locator('#scoring-json')).toBeHidden();
+  await command('finishDraft');
+  await expect(page.locator('#recap-status')).toHaveText('DRAFT COMPLETE');
+  await page.getByLabel('Competition ID').fill('kamHolly1');
+  await page.getByLabel('Pull-through date').fill('2025-04-01');
+  await expect(page.locator('#scoring-release-fields input')).toHaveCount(1);
+  await page.getByLabel('2. Red One').fill('tt123');
+  await expect(page.getByRole('button', { name: 'Copy JSON' })).toBeHidden();
+  await page.getByLabel('2. Red One').fill('rl2841083905');
+
+  const expected = [
+    { name: 'Kam', pull_through: '2025-04-01', competition: 'kamHolly1', movies: [
+      { title: 'Bird', imdb_id: 'rl2987819009', points: 1 },
+      { title: 'Red One', imdb_id: 'rl2841083905', points: 7 }
+    ] },
+    { name: 'Holly', pull_through: '2025-04-01', competition: 'kamHolly1', movies: [] }
+  ];
+  await expect(page.getByLabel('Scoring JSON preview')).toHaveValue(JSON.stringify(expected, null, 2));
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: 'Copy JSON' }).click();
+  await expect(page.locator('#toast')).toHaveText('Scoring JSON copied.');
+  expect(JSON.parse(await page.evaluate(() => navigator.clipboard.readText()))).toEqual(expected);
+  await page.reload();
+  await summary.click();
+  await expect(page.getByLabel('Scoring JSON preview')).toHaveValue(JSON.stringify(expected, null, 2));
+
+  const playerContext = await page.context().browser().newContext();
+  try {
+    const playerPage = await playerContext.newPage();
+    await playerPage.addInitScript(session => sessionStorage.setItem(`family-draft:${location.origin}`, JSON.stringify(session)), player);
+    await playerPage.goto(`/?lobby=${host.code}`);
+    await expect(playerPage.locator('#recap-status')).toHaveText('DRAFT COMPLETE');
+    await expect(playerPage.locator('#scoring-export')).toBeHidden();
+  } finally { await playerContext.close(); }
+});
 
 test('a host and phone player complete a synchronized draft and recover from a disconnect', async ({ browser, page }) => {
   const errors = [];

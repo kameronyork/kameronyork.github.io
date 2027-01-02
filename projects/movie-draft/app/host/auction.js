@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID, createHash } from 'node:crypto';
+import { releaseId } from '../imports.js';
 
 export class DraftError extends Error {
   constructor(message, status = 400) { super(message); this.status = status; }
@@ -172,7 +173,10 @@ export class Auction {
           }
           case 'itemsAdd': {
             if (!Array.isArray(input.items) || input.items.length < 1 || room.items.length + input.items.length > 500) fail('Add between 1 and 500 items, with at most 500 in the lobby.');
-            const items = input.items.map(item => ({ id: randomUUID(), title: label(item?.title, 100, 'Item title'), imageUrl: imageUrl(item?.imageUrl) }));
+            const items = input.items.map(item => {
+              const imdbId = releaseId(item?.imdb_id);
+              return { id: randomUUID(), title: label(item?.title, 100, 'Item title'), imageUrl: imageUrl(item?.imageUrl), ...(imdbId ? { imdb_id: imdbId } : {}) };
+            });
             room.items.push(...items); break;
           }
           case 'itemRemove':

@@ -9,7 +9,7 @@ Keep a local copy of the website repository, including its root `scripts/` folde
 1. Open that event link yourself and create a lobby.
 2. Add/import movies, save the rules, and copy the lobby invite to your players.
 3. Keep this computer awake, online, and the launcher window open throughout the draft.
-4. Export results before stopping. Press **Ctrl+C** to stop the host and tunnel.
+4. Finish the draft and open **Scoring JSON** in the recap. Enter the competition ID, pull-through date, and any missing Box Office Mojo release IDs, then copy the JSON into your scoring file. Press **Ctrl+C** to stop the host and tunnel.
 
 No Node installation, npm install, router configuration, or Cloudflare account is needed to host on Windows. The app's website must be published before its event links will work. Before publishing, use `host\Start.cmd -Direct` to share the temporary tunnel address instead. For local review, use `host\Start.cmd -Local` and open **http://localhost:3000**.
 
@@ -28,7 +28,7 @@ Push the website repository normally; no new workflow or build is required. Afte
 
 The server orders bids, enforces budgets, and settles deadlines. Points are charged once when awarded. Pause stops bidding; cancellation spends nothing. Host adjustments require an enabled setting and a reason.
 
-Import CSV/JSON in Settings or download the app's CSV template. Supported columns include `Movie Title` and optional `Image URL`; JSON accepts `title/imageUrl` objects, title arrays, or an `items` wrapper. Limits: 500 items, 1 MB, HTTPS images.
+Import CSV or JSON in Settings or download the app's CSV template. Use `Movie Title` for the title and add an optional `Image URL` or Box Office Mojo `Release` ID (such as `rl1234567890`). JSON also accepts `title`, `imageUrl`, and `imdb_id` keys, title arrays, or an `items` wrapper. Limits: 500 items, 1 MB, HTTPS images.
 
 One host process writes `data/lobbies.json` before acknowledging changes. Back up `data/` with the host stopped; never run two hosts against the same data directory. Keep the original browser session and event link. A restarted tunnel has a new address and needs a new event link and fresh lobby; there is no account recovery or host transfer.
 

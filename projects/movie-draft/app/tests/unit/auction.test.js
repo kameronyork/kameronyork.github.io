@@ -145,9 +145,9 @@ test('JSON import supports arrays and item objects, rejecting invalid and unsafe
   assert.throws(() => parseDraftFile(JSON.stringify(Array(501).fill('Movie')), 'draft.json'), /500/);
 });
 
-test('spreadsheet CSV and JSON formats map movie titles and image URLs without importing past awards', () => {
+test('spreadsheet imports keep release IDs and ignore past awards', () => {
   const movie = { 'Movie Title': 'Movie, Part II', Release: 'rl123', 'Image URL': 'https://example.com/poster,one.jpg', Description: 'A story, with a twist.', 'Release Date': 46269, Rating: 'PG', Purchased: 'Previous winner', Spent: 6 };
-  const expected = [{ title: movie['Movie Title'], imageUrl: movie['Image URL'] }];
+  const expected = [{ title: movie['Movie Title'], imageUrl: movie['Image URL'], imdb_id: 'rl123' }];
   const csv = 'Movie Title,Release,Image URL,Description,Release Date,Rating,Purchased,Spent\r\n"Movie, Part II",rl123,"https://example.com/poster,one.jpg","A story, with a twist.",46269,PG,Previous winner,6\r\n';
   assert.deepEqual(parseDraftFile(csv, 'draft-csv.csv'), expected);
   assert.deepEqual(parseDraftFile(JSON.stringify([movie]), 'draft-json.json'), expected);
@@ -160,8 +160,9 @@ test('item imports are atomic, authorized, and reject unsafe images', () => {
   assert.throws(() => f.command('itemsAdd', { items: [{ title: 'Good' }, { title: '' }] }), /Item title/);
   assert.equal(f.snapshot().items.length, 0);
   assert.throws(() => f.command('itemsAdd', { items: [{ title: 'Bad', imageUrl: 'data:text/html,bad' }] }), /HTTPS/);
-  f.command('itemsAdd', { items: [{ title: 'First', imageUrl: 'https://example.com/one.jpg' }, { title: 'Second' }] });
+  f.command('itemsAdd', { items: [{ title: 'First', imageUrl: 'https://example.com/one.jpg', imdb_id: 'rl123' }, { title: 'Second' }] });
   assert.equal(f.snapshot().items.length, 2);
+  assert.equal(f.snapshot().items[0].imdb_id, 'rl123');
 });
 test('queue order, cancellation, advancement, and replay guards survive restart', () => {
   const f = workflowSetup(); f.command('itemsAdd', { items: [{ title: 'First' }, { title: 'Second' }] });
